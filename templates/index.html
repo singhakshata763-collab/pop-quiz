@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CodeQuiz — Python & Java</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+  <!-- SCREEN 1: HOME -->
+  <div id="screen-home" class="screen active">
+    <div class="noise"></div>
+    <header class="hero-header">
+      <div class="logo-badge">CQ</div>
+      <h1 class="hero-title">Code<span class="accent">Quiz</span></h1>
+      <p class="hero-sub">Test your Python & Java knowledge with precision-crafted questions</p>
+    </header>
+
+    <section class="setup-card">
+      <h2 class="section-label">Choose Your Language</h2>
+      <div class="topic-grid">
+        <button class="topic-btn active" data-topic="python">
+          <span class="topic-icon">🐍</span>
+          <span class="topic-name">Python</span>
+          <span class="topic-count">15 Questions</span>
+        </button>
+        <button class="topic-btn" data-topic="java">
+          <span class="topic-icon">☕</span>
+          <span class="topic-name">Java</span>
+          <span class="topic-count">15 Questions</span>
+        </button>
+      </div>
+
+      <h2 class="section-label" style="margin-top:2rem">Number of Questions</h2>
+      <div class="count-slider-wrap">
+        <input type="range" id="q-count" min="5" max="15" value="10" step="5" class="slider"/>
+        <div class="slider-labels">
+          <span>5</span><span>10</span><span>15</span>
+        </div>
+        <div class="count-display"><span id="count-val">10</span> Questions</div>
+      </div>
+
+      <button id="start-btn" class="cta-btn">
+        <span>Start Quiz</span>
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </section>
+  </div>
+
+  <!-- SCREEN 2: QUIZ -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-topbar">
+      <div class="quiz-meta">
+        <span id="quiz-topic-label" class="topic-pill">Python</span>
+        <span id="timer-display" class="timer">⏱ 00:00</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div id="progress-fill" class="progress-fill"></div></div>
+        <span id="progress-text" class="progress-text">1 / 10</span>
+      </div>
+    </div>
+
+    <div class="quiz-body">
+      <div class="question-card" id="question-card">
+        <div class="q-number" id="q-number">Q01</div>
+        <h2 class="q-text" id="q-text"></h2>
+        <div class="options-grid" id="options-grid"></div>
+        <button class="next-btn" id="next-btn" disabled>
+          <span id="next-label">Next →</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: RESULTS -->
+  <div id="screen-results" class="screen">
+    <div class="results-wrap">
+      <div class="score-ring-wrap">
+        <svg class="score-ring" viewBox="0 0 160 160">
+          <circle class="ring-bg" cx="80" cy="80" r="68"/>
+          <circle class="ring-progress" id="ring-progress" cx="80" cy="80" r="68"
+            stroke-dasharray="427" stroke-dashoffset="427"/>
+        </svg>
+        <div class="score-center">
+          <div class="grade-label" id="grade-label">A</div>
+          <div class="score-frac" id="score-frac">8/10</div>
+        </div>
+      </div>
+
+      <div class="result-stats">
+        <div class="stat-box correct-box">
+          <span class="stat-num" id="stat-correct">0</span>
+          <span class="stat-lbl">Correct</span>
+        </div>
+        <div class="stat-box wrong-box">
+          <span class="stat-num" id="stat-wrong">0</span>
+          <span class="stat-lbl">Wrong</span>
+        </div>
+        <div class="stat-box pct-box">
+          <span class="stat-num" id="stat-pct">0%</span>
+          <span class="stat-lbl">Score</span>
+        </div>
+      </div>
+
+      <h2 class="review-heading">Answer Review</h2>
+      <div id="review-list" class="review-list"></div>
+
+      <div class="result-actions">
+        <button class="cta-btn" id="retry-btn">Try Again</button>
+        <button class="outline-btn" id="home-btn">← Home</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/quiz.js"></script>
+</body>
+</html>
